@@ -192,7 +192,7 @@ export function Header() {
             className="fixed inset-0 bg-ink z-40 flex flex-col lg:hidden"
           >
             <div className="flex-1 container-wide pt-40 pb-12 flex flex-col justify-between overflow-y-auto">
-              <nav className="flex flex-col gap-6">
+              <nav className="flex flex-col gap-3">
                 {navLinks.map((link, i) => (
                   <motion.div 
                     key={link.href} 
@@ -203,7 +203,7 @@ export function Header() {
                     <Link 
                       href={link.href}
                       ref={i === 0 ? menuFirstItemRef : null}
-                      className="font-serif text-5xl sm:text-6xl text-paper hover:text-clay-soft transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-8 focus-visible:ring-offset-ink rounded-sm inline-block italic"
+                      className="font-serif text-3xl leading-none text-paper hover:text-clay-soft transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-4 focus-visible:ring-offset-ink rounded-sm inline-block italic sm:text-4xl"
                       data-testid={`link-mobile-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
                     >
                       {link.label}

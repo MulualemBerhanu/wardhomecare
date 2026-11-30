@@ -32,9 +32,9 @@ const CHAPTERS = [
     italic: 'A real home.',
     body: 'Our homes are in established Northeast Salem neighborhoods—quiet residential settings with comfortable shared spaces, private bedrooms, and easy access to parks, day programs, shopping, and medical providers.',
     image: {
-      folder: 'home',
-      name: 'garden',
-      alt: 'A stone garden path leading through ferns toward a wooden arbor',
+      folder: 'homes',
+      name: 'exterior',
+      alt: 'The front of a Ward Home Care home on a quiet residential street, with a lawn and autumn trees',
     },
   },
   {
@@ -44,9 +44,9 @@ const CHAPTERS = [
     italic: 'fully supported.',
     body: 'Residents enjoy getting out into the community on a daily basis. Support stays close to the rhythms of home—meals, routines, and time beyond the front door.',
     image: {
-      folder: 'services',
-      name: 'breakfast',
-      alt: 'A bowl of fruit and grain beside a mug on a sunlit wooden table',
+      folder: 'homes',
+      name: 'kitchen',
+      alt: 'A kitchen with blue cabinets, a sink under a window, and a coffee maker',
     },
   },
   {
@@ -56,9 +56,9 @@ const CHAPTERS = [
     italic: 'around the clock.',
     body: 'Direct Support Professionals are on site 24 hours a day, with awake overnight coverage. Staff are trained to support adults with intellectual and developmental disabilities and co-occurring mental health needs.',
     image: {
-      folder: 'about',
-      name: 'dining',
-      alt: 'A wooden dining table set with ceramic bowls and a vase of greenery',
+      folder: 'homes',
+      name: 'living',
+      alt: 'A living room with a white brick fireplace and a view through to the dining table',
     },
   },
   {
@@ -68,20 +68,22 @@ const CHAPTERS = [
     italic: 'by design.',
     body: 'Around-the-clock assistance follows each person’s needs, preferences, goals, and Individual Support Plan. WHC opened its first 24-hour home in Marion County in November 2020. Three care homes are open today.',
     image: {
-      folder: 'home',
-      name: 'stream',
-      alt: 'A shallow stream running beside a stone house and garden',
+      folder: 'homes',
+      name: 'house',
+      alt: 'The side of a blue Ward Home Care home, with a lawn, hydrangeas, and a sliding glass door',
     },
   },
 ] as const;
 
 const FRAMES = [
-  { folder: 'home', name: 'pergola', alt: 'A vine-covered pergola over a flagstone path' },
-  { folder: 'home', name: 'garden', alt: 'A stone garden path leading through ferns toward a wooden arbor' },
-  { folder: 'home', name: 'stream', alt: 'A shallow stream running beside a stone house and garden' },
-  { folder: 'services', name: 'breakfast', alt: 'A bowl of fruit and grain beside a mug on a sunlit wooden table' },
-  { folder: 'about', name: 'dining', alt: 'A wooden dining table set with ceramic bowls and a vase of greenery' },
-  { folder: 'home', name: 'portrait', alt: 'A person seen from behind, looking over a garden path' },
+  { folder: 'homes', name: 'exterior', alt: 'The front of a Ward Home Care home on a quiet residential street, with a lawn and autumn trees' },
+  { folder: 'homes', name: 'house', alt: 'The side of a blue Ward Home Care home, with a lawn, hydrangeas, and a sliding glass door' },
+  { folder: 'homes', name: 'yard', alt: 'A backyard with a blue cottage, a white arbor, flower beds, and a large evergreen' },
+  { folder: 'homes', name: 'living', alt: 'A living room with a white brick fireplace and a view through to the dining table' },
+  { folder: 'homes', name: 'dining', alt: 'A wooden dining table and white chairs beside a window, with the kitchen beyond' },
+  { folder: 'homes', name: 'kitchen', alt: 'A kitchen with blue cabinets, a sink under a window, and a coffee maker' },
+  { folder: 'homes', name: 'kitchen-stove', alt: 'A kitchen with a white refrigerator, a blue and white stove, and a view into the dining area' },
+  { folder: 'homes', name: 'bathroom', alt: 'A bathroom with a vanity, a mirrored cabinet, and a bathtub beside a window' },
 ] as const;
 
 const SUPPORT_DETAIL: Record<
@@ -90,8 +92,8 @@ const SUPPORT_DETAIL: Record<
 > = {
   'Daily Living Assistance': {
     note: 'Help with the routines of home, shaped around each person’s needs and preferences.',
-    folder: 'services',
-    name: 'bedroom',
+    folder: 'homes',
+    name: 'bathroom',
   },
   'Health and wellness support': {
     note: 'Support that stays close to health needs, in homes near medical providers in Northeast Salem.',
@@ -105,23 +107,23 @@ const SUPPORT_DETAIL: Record<
   },
   'Community integration': {
     note: 'Residents get out into the community on a daily basis, near parks, day programs, and shopping.',
-    folder: 'home',
-    name: 'pergola',
+    folder: 'homes',
+    name: 'yard',
   },
   'Independence and life skills development': {
     note: 'Person-centered support that encourages independence inside a home-like setting.',
-    folder: 'services',
-    name: 'desk',
+    folder: 'homes',
+    name: 'kitchen-stove',
   },
   'Individualized support and supervision': {
     note: 'Around-the-clock assistance guided by each person’s Individual Support Plan, with awake overnight coverage.',
-    folder: 'about',
-    name: 'bedroom',
+    folder: 'homes',
+    name: 'living',
   },
   'Family and Care Team Collaboration': {
     note: 'Direct communication with the individual and every member of their team.',
-    folder: 'contact',
-    name: 'table',
+    folder: 'homes',
+    name: 'dining',
   },
 };
 
@@ -332,7 +334,7 @@ export function FilmStrip() {
   const x = useTransform(scrollYProgress, [0, 1], reduce ? ['0%', '0%'] : ['6%', '-46%']);
   const frames = FRAMES.map((frame) => (
     <figure key={`${frame.folder}-${frame.name}`} className={reduce ? '' : 'w-[78vw] shrink-0 sm:w-[340px]'}>
-      <div className="aspect-[3/4] overflow-hidden rounded-[1.75rem]">
+      <div className="aspect-[4/3] overflow-hidden rounded-[1.75rem]">
         <CampaignImage folder={frame.folder} name={frame.name} alt={frame.alt} />
       </div>
     </figure>
@@ -483,7 +485,7 @@ export function Commitment() {
   return (
     <section id="commitment" ref={ref} className="relative min-h-[88svh] scroll-mt-24 overflow-hidden bg-night text-ivory">
       <motion.div style={{ y }} className="absolute inset-x-0 -top-[8%] h-[116%]">
-        <CampaignImage name="tomorrow" alt="Sunlit trees and a quiet outdoor residential setting" priority={false} />
+        <CampaignImage folder="homes" name="yard" alt="A backyard with a blue cottage, a white arbor, flower beds, and a large evergreen" priority={false} />
       </motion.div>
       <div className="absolute inset-0 bg-gradient-to-r from-night/80 via-night/45 to-night/20" />
       <div className="absolute inset-0 bg-gradient-to-t from-night via-transparent to-night/30" />

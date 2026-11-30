@@ -4,8 +4,11 @@ import { SEO } from '@/components/SEO';
 import { CurveDefs, OrganicSectionTop } from '@/components/home/curves';
 import { PageProgress } from '@/components/home/experience';
 import { PosterHero } from '@/components/home/PosterHero';
-import { CampaignImage, RevealText } from '@/components/home/motion';
+import { RevealText } from '@/components/home/motion';
 import { CONTACT } from '@/lib/brand';
+
+const OFFICE_ADDRESS = `${CONTACT.addressLines[0]}, ${CONTACT.addressLines[1]}`;
+const OFFICE_MAP_QUERY = encodeURIComponent(OFFICE_ADDRESS);
 
 const IVORY = '#f3efe6';
 
@@ -126,7 +129,34 @@ function ConnectForm() {
   return (
     <section id="apply" className="relative scroll-mt-24 bg-ivory text-ink">
       <OrganicSectionTop fill={IVORY} variant="wave" className="-mt-16 md:-mt-24" />
-      <div className="container-wide grid gap-14 pb-28 lg:grid-cols-12 lg:pb-36">
+      <div className="container-wide pb-28 lg:pb-36">
+        <div className="relative">
+          <div className="h-[22rem] overflow-hidden rounded-[1.5rem] border border-ink/10 sm:h-[26rem] lg:h-[34rem]">
+            <iframe
+              title={`Map of the Ward Home Care main office at ${OFFICE_ADDRESS}`}
+              src={`https://maps.google.com/maps?q=${OFFICE_MAP_QUERY}&z=16&output=embed&iwloc=near`}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="h-full w-full border-0"
+            />
+          </div>
+          <a
+            href={`https://maps.google.com/?q=${OFFICE_MAP_QUERY}`}
+            target="_blank"
+            rel="noreferrer"
+            className="absolute bottom-4 left-4 right-4 rounded-[1.15rem] bg-ivory/95 px-5 py-4 shadow-[0_18px_50px_rgba(18,17,15,0.16)] backdrop-blur-md sm:bottom-6 sm:left-6 sm:right-auto sm:max-w-xs"
+          >
+            <span className="font-sans text-[10px] font-medium uppercase tracking-[0.22em] text-moss">Main office</span>
+            <span className="mt-1 block font-serif text-2xl leading-tight tracking-tight">{CONTACT.addressLines[0]}</span>
+            <span className="mt-1 block text-sm font-light text-ink-soft">{CONTACT.addressLines[1]}</span>
+            <span className="mt-3 inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em]">
+              Get directions
+              <span aria-hidden>→</span>
+            </span>
+          </a>
+        </div>
+
+        <div className="mt-12 grid gap-14 lg:mt-16 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <p className="font-sans text-[11px] font-medium uppercase tracking-[0.28em] text-moss">
             A note to the office
@@ -150,13 +180,6 @@ function ConnectForm() {
               {CONTACT.phones.cellPrimary}
             </a>
           </p>
-          <div className="mt-10 aspect-[4/3] overflow-hidden">
-            <CampaignImage
-              folder="contact"
-              name="table"
-              alt="A table with a cup and books in warm sunlight"
-            />
-          </div>
         </div>
 
         <form
@@ -196,6 +219,7 @@ function ConnectForm() {
             This form opens your email client to send a message to {CONTACT.email}. Nothing is stored on this website.
           </p>
         </form>
+        </div>
       </div>
     </section>
   );

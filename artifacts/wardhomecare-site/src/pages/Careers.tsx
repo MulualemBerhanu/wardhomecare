@@ -4,7 +4,7 @@ import { SEO } from '@/components/SEO';
 import { ApplicationForm } from '@/components/careers/ApplicationForm';
 import { CurveDefs, OrganicSectionBottom, OrganicSectionTop } from '@/components/home/curves';
 import { PageProgress } from '@/components/home/experience';
-import { CampaignImage, RevealText } from '@/components/home/motion';
+import { RevealText } from '@/components/home/motion';
 import { CAREERS } from '@/lib/brand';
 
 const IVORY = '#f3efe6';
@@ -12,13 +12,20 @@ const FOREST = '#24302a';
 
 export default function Careers() {
   useEffect(() => {
-    const link = document.createElement('link');
-    link.rel = 'preload';
-    link.as = 'image';
-    link.href = '/images/services/desk.webp';
-    link.type = 'image/webp';
-    document.head.appendChild(link);
-    return () => link.remove();
+    const links = [
+      { href: '/images/careers/workspace.webp', media: '(max-width: 1023px)' },
+      { href: '/images/careers/desk.webp', media: '(min-width: 1024px)' },
+    ].map(({ href, media }) => {
+      const link = document.createElement('link');
+      link.rel = 'preload';
+      link.as = 'image';
+      link.href = href;
+      link.type = 'image/webp';
+      link.media = media;
+      document.head.appendChild(link);
+      return link;
+    });
+    return () => links.forEach((link) => link.remove());
   }, []);
 
   return (
@@ -46,12 +53,28 @@ function CareersHero() {
   return (
     <section ref={ref} className="relative min-h-[100svh] overflow-hidden bg-night text-paper">
       <motion.div className="absolute inset-[-6%]" style={{ y: imageY }}>
-        <CampaignImage
-          folder="services"
-          name="desk"
-          priority
-          alt="An open book, a ceramic cup, and a closed journal on a wooden table in warm light"
-        />
+        <picture className="block h-full w-full lg:hidden">
+          <source srcSet="/images/careers/workspace.webp" type="image/webp" />
+          <img
+            src="/images/careers/workspace.jpg"
+            alt="A laptop on a wooden desk, its screen showing a team icon"
+            className="h-full w-full object-cover object-center"
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+            draggable={false}
+          />
+        </picture>
+        <picture className="hidden h-full w-full lg:block">
+          <source srcSet="/images/careers/desk.webp" type="image/webp" />
+          <img
+            src="/images/careers/desk.jpg"
+            alt=""
+            className="h-full w-full object-cover object-[68%_center]"
+            decoding="async"
+            draggable={false}
+          />
+        </picture>
       </motion.div>
       <div className="absolute inset-0 bg-gradient-to-t from-night/80 via-night/10 to-night/25" />
       <div className="relative z-10 flex min-h-[100svh] items-end">

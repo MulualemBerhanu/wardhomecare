@@ -40,7 +40,7 @@ export default function About() {
     const link = document.createElement('link');
     link.rel = 'preload';
     link.as = 'image';
-    link.href = '/images/about/hero.webp';
+    link.href = '/images/homes/living.webp';
     link.type = 'image/webp';
     document.head.appendChild(link);
     return () => link.remove();
@@ -76,10 +76,11 @@ function AboutHero() {
     <section ref={ref} className="relative min-h-[100svh] overflow-hidden bg-night text-paper">
       <motion.div className="absolute inset-[-6%]" style={{ y: imageY }}>
         <CampaignImage
-          folder="about"
-          name="hero"
+          folder="homes"
+          name="living"
           priority
-          alt="A sunlit living room with a stone fireplace, a sofa, and houseplants"
+          alt="A living room with a white brick fireplace and a view through to the dining table"
+          className="object-[center_45%]"
         />
       </motion.div>
       <div className="absolute inset-0 bg-gradient-to-t from-night/80 via-night/10 to-night/25" />
@@ -123,12 +124,12 @@ function Agency() {
         <div className="grid grid-cols-5 items-end gap-4 lg:col-span-5 lg:col-start-8">
           <div className="col-span-3 overflow-hidden rounded-[1.75rem]">
             <div className="aspect-[3/4]">
-              <CampaignImage folder="about" name="dining" alt="A wooden dining table set with ceramic bowls and a vase of greenery" />
+              <CampaignImage folder="homes" name="kitchen" alt="A kitchen with blue cabinets, a sink under a window, and a coffee maker" className="object-center" />
             </div>
           </div>
           <div className="col-span-2 mb-10 overflow-hidden rounded-[1.5rem]">
             <div className="aspect-[3/4]">
-              <CampaignImage folder="about" name="bedroom" alt="A bed with linen bedding beside a wooden chair and a window" />
+              <CampaignImage folder="homes" name="bathroom" alt="A bathroom with a vanity, a mirrored cabinet, and a bathtub beside a window" className="object-center" />
             </div>
           </div>
         </div>

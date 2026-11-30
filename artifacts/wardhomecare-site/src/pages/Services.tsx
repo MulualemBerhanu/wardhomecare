@@ -21,7 +21,7 @@ export default function Services() {
     const link = document.createElement('link');
     link.rel = 'preload';
     link.as = 'image';
-    link.href = '/images/services/hero.webp';
+    link.href = '/images/homes/house.webp';
     link.type = 'image/webp';
     document.head.appendChild(link);
     return () => link.remove();
@@ -55,10 +55,11 @@ function ServicesHero() {
     <section ref={ref} className="relative min-h-[100svh] overflow-hidden bg-night text-paper">
       <motion.div className="absolute inset-[-6%]" style={{ y: imageY }}>
         <CampaignImage
-          folder="services"
-          name="hero"
+          folder="homes"
+          name="house"
           priority
-          alt="A chair and a wooden table beside tall windows looking onto trees"
+          alt="The side of a blue Ward Home Care home, with a lawn, hydrangeas, and a sliding glass door"
+          className="object-[center_42%]"
         />
       </motion.div>
       <div className="absolute inset-0 bg-gradient-to-t from-night/75 via-night/10 to-night/30" />
@@ -102,12 +103,12 @@ function OurHomes() {
         <div className="grid grid-cols-5 items-end gap-4 lg:col-span-5 lg:col-start-8">
           <div className="col-span-3 overflow-hidden rounded-[1.75rem]">
             <div className="aspect-[3/4]">
-              <CampaignImage folder="services" name="garden" alt="A garden path in soft daylight" />
+              <CampaignImage folder="homes" name="exterior" alt="The front of a Ward Home Care home on a quiet residential street, with a lawn and autumn trees" className="object-[center_32%]" />
             </div>
           </div>
           <div className="col-span-2 mb-10 overflow-hidden rounded-[1.5rem]">
             <div className="aspect-[3/4]">
-              <CampaignImage folder="services" name="bedroom" alt="A bed with linen bedding in warm daylight" />
+              <CampaignImage folder="homes" name="living" alt="A living room with a white brick fireplace and a view through to the dining table" className="object-[center_42%]" />
             </div>
           </div>
         </div>
@@ -184,7 +185,7 @@ function NextStep() {
       <div className="container-wide grid items-center gap-14 pb-28 lg:grid-cols-12 lg:pb-36">
         <div className="overflow-hidden rounded-[1.75rem] lg:col-span-5">
           <div className="aspect-[4/5]">
-            <CampaignImage folder="services" name="breakfast" alt="A bowl of fruit and grain beside a mug on a wooden table" />
+            <CampaignImage folder="homes" name="kitchen" alt="A kitchen with blue cabinets, a sink under a window, and a coffee maker" className="object-[center_40%]" />
           </div>
         </div>
         <div className="lg:col-span-6 lg:col-start-7">

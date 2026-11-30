@@ -9,7 +9,7 @@ export function Footer() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-8 mb-32">
           
           <div className="lg:col-span-5 flex flex-col items-start">
-            <Link href="/" aria-label="Ward Home Care home" className="z-50 relative group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-4 rounded-sm transition-colors duration-300 text-paper mb-12">
+            <Link href="/" aria-label="Ward Home Care home" className="group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-4 rounded-sm transition-colors duration-300 text-paper mb-12">
               <BrandLogo markClassName="h-12 sm:h-14" className="group-hover:opacity-90 transition-opacity" />
             </Link>
             <p className="font-serif text-3xl lg:text-4xl leading-snug mb-8 max-w-md text-balance text-paper">

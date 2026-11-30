@@ -19,9 +19,9 @@ export default function Admissions() {
       <CurveDefs />
       <PosterHero
         label="Admissions"
-        folder="life"
-        name="hero"
-        alt="Garden path and residential outdoor seating"
+        folder="homes"
+        name="yard"
+        alt="A backyard with a blue cottage, a white arbor, flower beds, and a large evergreen"
         title={
           <>
             <RevealText immediate>Finding the</RevealText>
@@ -113,7 +113,7 @@ function NextStep() {
       <div className="container-wide grid items-center gap-12 pb-28 lg:grid-cols-12 lg:pb-36">
         <div className="lg:col-span-5">
           <div className="aspect-[4/3] overflow-hidden">
-            <CampaignImage folder="life" name="window" alt="Morning light through a residential window" />
+            <CampaignImage folder="homes" name="dining" alt="A wooden dining table and white chairs beside a window, with the kitchen beyond" />
           </div>
         </div>
         <div className="lg:col-span-6 lg:col-start-7">

@@ -132,10 +132,10 @@ function WhoWeAre() {
             </Link>
           </Magnetic>
         </div>
-        <div className="relative lg:col-span-6 lg:col-start-7">
+        <div className="relative hidden lg:col-span-6 lg:col-start-7 lg:block">
           <div className="aspect-[4/5] overflow-hidden rounded-[2rem]">
             <motion.div style={{ scale }} className="h-full w-full">
-              <CampaignImage name="garden" alt="A stone garden path leading through ferns toward a wooden arbor" />
+              <CampaignImage folder="homes" name="living" alt="A living room with a white brick fireplace and a view through to the dining table" className="object-[center_42%]" />
             </motion.div>
           </div>
           <motion.div
@@ -144,9 +144,10 @@ function WhoWeAre() {
           >
             <div className="aspect-[4/5]">
               <CampaignImage
-                folder="services"
-                name="breakfast"
-                alt="A bowl of fruit and grain beside a mug on a sunlit wooden table"
+                folder="homes"
+                name="kitchen-stove"
+                alt="A kitchen with a white refrigerator, a blue and white stove, and a view into the dining area"
+                className="object-center"
               />
             </div>
           </motion.div>
