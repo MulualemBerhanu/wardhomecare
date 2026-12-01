@@ -22,10 +22,7 @@ type Application = {
   state: string;
   zip: string;
   phone: string;
-  messagePhone: string;
-  ssn: string;
   email: string;
-  fax: string;
   position: string;
   employed: YesNo;
   employerName: string;
@@ -65,10 +62,7 @@ function emptyApplication(): Application {
     state: '',
     zip: '',
     phone: '',
-    messagePhone: '',
-    ssn: '',
     email: '',
-    fax: '',
     position: '',
     employed: '',
     employerName: '',
@@ -194,7 +188,7 @@ export function ApplicationForm() {
         <div className="mt-4 h-px bg-ink/10">
           <div className="h-px bg-ink transition-all duration-500" style={{ width: `${((step + 1) / STEPS.length) * 100}%` }} />
         </div>
-        <ol className="mt-4 flex flex-wrap gap-2">
+        <ol className="mt-4 hidden flex-wrap gap-2 md:flex">
           {STEPS.map((label, index) => (
             <li key={label}>
               <button
@@ -282,21 +276,8 @@ function Personal({ form, patch }: { form: Application; patch: (partial: Partial
         <Field label="State" value={form.state} onChange={(state) => patch({ state })} required autoComplete="address-level1" />
         <Field label="Zip" value={form.zip} onChange={(zip) => patch({ zip })} required autoComplete="postal-code" />
       </div>
-      <div className="grid gap-6 sm:grid-cols-2">
-        <Field label="Phone" type="tel" value={form.phone} onChange={(phone) => patch({ phone })} required autoComplete="tel" />
-        <Field label="Message" type="tel" value={form.messagePhone} onChange={(messagePhone) => patch({ messagePhone })} />
-      </div>
-      <div className="grid gap-6 sm:grid-cols-2">
-        <Field label="Email" type="email" value={form.email} onChange={(email) => patch({ email })} required autoComplete="email" />
-        <Field label="Fax" type="tel" value={form.fax} onChange={(fax) => patch({ fax })} />
-      </div>
-      <Field
-        label="Social Security #"
-        value={form.ssn}
-        onChange={(ssn) => patch({ ssn })}
-        autoComplete="off"
-        hint="This is emailed with the application and is not saved on the website."
-      />
+      <Field label="Phone" type="tel" value={form.phone} onChange={(phone) => patch({ phone })} required autoComplete="tel" />
+      <Field label="Email" type="email" value={form.email} onChange={(email) => patch({ email })} required autoComplete="email" />
     </div>
   );
 }
@@ -584,10 +565,7 @@ function formatApplication(form: Application) {
     `State: ${form.state}`,
     `Zip: ${form.zip}`,
     `Phone: ${form.phone}`,
-    `Message: ${form.messagePhone}`,
-    `Social Security #: ${form.ssn}`,
     `Email: ${form.email}`,
-    `Fax: ${form.fax}`,
     '',
     'EMPLOYMENT INFORMATION',
     `Position applied for: ${form.position}`,

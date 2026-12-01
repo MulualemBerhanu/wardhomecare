@@ -1,5 +1,6 @@
 import { ReactNode, useEffect } from 'react';
 import { useLocation } from 'wouter';
+import { OfficeGuide } from '@/components/office/OfficeGuide';
 import { Header } from './Header';
 import { Footer } from './Footer';
 
@@ -21,6 +22,7 @@ export function Shell({ children }: { children: ReactNode }) {
         {children}
       </main>
       <Footer />
+      <OfficeGuide />
     </div>
   );
 }

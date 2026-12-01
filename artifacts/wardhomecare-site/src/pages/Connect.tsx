@@ -1,5 +1,5 @@
-import { useState, type FormEvent } from 'react';
-import { Link } from 'wouter';
+import { useEffect, useState, type FormEvent } from 'react';
+import { Link, useSearch } from 'wouter';
 import { SEO } from '@/components/SEO';
 import { CurveDefs, OrganicSectionTop } from '@/components/home/curves';
 import { PageProgress } from '@/components/home/experience';
@@ -103,7 +103,20 @@ function ContactDetails() {
 }
 
 function ConnectForm() {
+  const search = useSearch();
+  const params = new URLSearchParams(search.replace(/^\?/, ''));
+  const presetSubject = params.get('subject') ?? '';
+  const presetMessage = params.get('message') ?? '';
   const [status, setStatus] = useState<'idle' | 'opened'>('idle');
+
+  useEffect(() => {
+    if (!presetSubject && !presetMessage) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const frame = window.setTimeout(() => {
+      document.getElementById('apply')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }, 0);
+    return () => window.clearTimeout(frame);
+  }, [presetSubject, presetMessage]);
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -183,6 +196,7 @@ function ConnectForm() {
         </div>
 
         <form
+          key={`${presetSubject}|${presetMessage}`}
           onSubmit={onSubmit}
           className="space-y-6 lg:col-span-6 lg:col-start-7"
           noValidate={false}
@@ -192,7 +206,7 @@ function ConnectForm() {
             <Field label="Last Name" name="lastName" required autoComplete="family-name" />
           </div>
           <Field label="Email" name="email" type="email" required autoComplete="email" />
-          <Field label="Subject" name="subject" required />
+          <Field label="Subject" name="subject" required defaultValue={presetSubject} />
           <label className="block">
             <span className="font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-moss">
               Message <span className="text-clay">*</span>
@@ -201,6 +215,7 @@ function ConnectForm() {
               name="message"
               required
               rows={6}
+              defaultValue={presetMessage}
               className="mt-3 w-full border border-ink/15 bg-transparent px-4 py-3 text-base font-light text-ink outline-none transition-colors focus:border-ink focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-4"
             />
           </label>
@@ -231,12 +246,14 @@ function Field({
   type = 'text',
   required,
   autoComplete,
+  defaultValue,
 }: {
   label: string;
   name: string;
   type?: string;
   required?: boolean;
   autoComplete?: string;
+  defaultValue?: string;
 }) {
   return (
     <label className="block">
@@ -248,6 +265,7 @@ function Field({
         type={type}
         required={required}
         autoComplete={autoComplete}
+        defaultValue={defaultValue}
         className="mt-3 w-full border border-ink/15 bg-transparent px-4 py-3 text-base font-light text-ink outline-none transition-colors focus:border-ink focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-4"
       />
     </label>
