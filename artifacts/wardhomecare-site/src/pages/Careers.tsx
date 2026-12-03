@@ -1,8 +1,9 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { CalendarCheck, Car, IdCard, Languages, PiggyBank, ShieldCheck, Stethoscope, type LucideIcon } from 'lucide-react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { SEO } from '@/components/SEO';
 import { ApplicationForm } from '@/components/careers/ApplicationForm';
+import { CoffeeSteamEffect, type SteamSource } from '@/components/careers/CoffeeSteamEffect';
 import { CurveDefs, OrganicSectionBottom, OrganicSectionTop } from '@/components/home/curves';
 import { PageProgress } from '@/components/home/experience';
 import { RevealText } from '@/components/home/motion';
@@ -26,20 +27,13 @@ const REQUIREMENT_ICONS: Record<(typeof CAREERS.requirements)[number], LucideIco
 
 export default function Careers() {
   useEffect(() => {
-    const links = [
-      { href: '/images/careers/workspace.webp', media: '(max-width: 1023px)' },
-      { href: '/images/careers/desk.webp', media: '(min-width: 1024px)' },
-    ].map(({ href, media }) => {
-      const link = document.createElement('link');
-      link.rel = 'preload';
-      link.as = 'image';
-      link.href = href;
-      link.type = 'image/webp';
-      link.media = media;
-      document.head.appendChild(link);
-      return link;
-    });
-    return () => links.forEach((link) => link.remove());
+    const link = document.createElement('link');
+    link.rel = 'preload';
+    link.as = 'image';
+    link.href = '/images/careers/neon.webp';
+    link.type = 'image/webp';
+    document.head.appendChild(link);
+    return () => link.remove();
   }, []);
 
   return (
@@ -59,38 +53,37 @@ export default function Careers() {
 
 function CareersHero() {
   const ref = useRef<HTMLElement>(null);
+  const heroRef = useRef<HTMLImageElement>(null);
   const reduce = useReducedMotion() === true;
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const imageY = useTransform(scrollYProgress, [0, 1], reduce ? ['0%', '0%'] : ['0%', '8%']);
   const waveY = useTransform(scrollYProgress, [0, 1], reduce ? ['0%', '0%'] : ['18%', '-28%']);
+  const steamSources = useMemo<SteamSource[]>(
+    () => [{ imageRef: heroRef, anchor: { x: 0.205, y: 0.486, width: 0.1 }, minWidth: 0, maxWidth: 10000 }],
+    [],
+  );
 
   return (
     <section ref={ref} className="relative min-h-[100svh] overflow-hidden bg-night text-paper">
       <motion.div className="absolute inset-[-6%]" style={{ y: imageY }}>
-        <picture className="block h-full w-full lg:hidden">
-          <source srcSet="/images/careers/workspace.webp" type="image/webp" />
+        <picture className="block h-full w-full">
+          <source srcSet="/images/careers/neon.webp" type="image/webp" />
           <img
-            src="/images/careers/workspace.jpg"
-            alt="A laptop on a wooden desk, its screen showing a team icon"
-            className="h-full w-full object-cover object-center"
+            ref={heroRef}
+            src="/images/careers/neon.jpg"
+            alt="A white coffee mug beside a laptop on a wooden desk, the screen showing a team icon"
+            className="h-full w-full object-cover object-[12%_center] lg:object-center"
             loading="eager"
             decoding="async"
             fetchPriority="high"
             draggable={false}
           />
         </picture>
-        <picture className="hidden h-full w-full lg:block">
-          <source srcSet="/images/careers/desk.webp" type="image/webp" />
-          <img
-            src="/images/careers/desk.jpg"
-            alt=""
-            className="h-full w-full object-cover object-[68%_center]"
-            decoding="async"
-            draggable={false}
-          />
-        </picture>
       </motion.div>
       <div className="absolute inset-0 bg-gradient-to-t from-night/80 via-night/10 to-night/25" />
+      <motion.div aria-hidden className="pointer-events-none absolute inset-[-6%] z-[1]" style={{ y: imageY }}>
+        <CoffeeSteamEffect sources={steamSources} />
+      </motion.div>
       <div className="relative z-10 flex min-h-[100svh] items-end">
         <div className="container-wide w-full pb-28 pt-32">
           <p className="hero-eyebrow font-sans">Careers</p>
