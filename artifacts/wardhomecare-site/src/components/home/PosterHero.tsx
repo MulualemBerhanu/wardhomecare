@@ -42,7 +42,7 @@ export function PosterHero({
       <div className="absolute inset-0 bg-gradient-to-t from-night/80 via-night/10 to-night/25" />
       <div className="relative z-10 flex min-h-[100svh] items-end">
         <div className="container-wide w-full pb-28 pt-32">
-          <p className="font-sans text-[11px] font-medium uppercase tracking-[0.34em] text-paper/75">{label}</p>
+          <p className="hero-eyebrow font-sans">{label}</p>
           <h1 className="mt-5 max-w-5xl font-serif text-[clamp(56px,8vw,120px)] leading-[0.88] tracking-tight">{title}</h1>
         </div>
       </div>

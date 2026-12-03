@@ -88,15 +88,14 @@ export function Header() {
 
   const navLinks = NAV;
 
-  const isDarkBg = !isScrolled && !mobileMenuOpen;
-  const logoOnDark = isDarkBg || mobileMenuOpen;
+  const onDarkMenu = mobileMenuOpen;
   
   return (
     <>
       <header
         className={cn(
           "fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
-          isScrolled ? "bg-ivory/80 backdrop-blur-xl border-b border-ink/10 py-3" : "bg-transparent py-7"
+          isScrolled ? "bg-ivory/80 backdrop-blur-xl border-b border-ink/10 py-3" : "bg-ivory/35 backdrop-blur-md py-7"
         )}
       >
         <div className="container-wide flex items-center justify-between">
@@ -104,7 +103,7 @@ export function Header() {
             href="/" 
             className={cn(
               "z-50 relative group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-4 rounded-sm transition-colors duration-300",
-              logoOnDark ? "text-paper" : "text-ink"
+              onDarkMenu ? "text-paper" : "text-ink"
             )}
             data-testid="link-home"
             aria-label="Ward Home Care home"
@@ -133,9 +132,7 @@ export function Header() {
                   aria-current={location === link.href ? 'page' : undefined}
                   className={cn(
                     "font-sans text-[11px] xl:text-xs font-medium tracking-[0.16em] uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-4 rounded-sm link-editorial",
-                    location === link.href 
-                      ? (isDarkBg ? "text-paper" : "text-ink") 
-                      : (isDarkBg ? "text-paper/75 hover:text-paper" : "text-ink/70 hover:text-ink")
+                    "text-ink hover:text-clay"
                   )}
                   data-testid={`link-desktop-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
                 >
@@ -147,9 +144,9 @@ export function Header() {
               href="/connect"
               className={cn(
                 "group ml-2 inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-[11px] font-medium tracking-[0.16em] uppercase transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-4",
-                isDarkBg 
-                  ? "border-paper/70 text-paper hover:bg-paper hover:text-ink" 
-                  : "border-ink/30 text-ink hover:bg-ink hover:text-paper"
+                onDarkMenu
+                  ? "border-paper/70 text-paper hover:bg-paper hover:text-ink"
+                  : "border-ink/70 text-ink hover:bg-ink hover:text-paper"
               )}
               data-testid="link-desktop-get-in-touch"
             >
@@ -163,7 +160,7 @@ export function Header() {
             ref={menuButtonRef}
             className={cn(
               "lg:hidden z-50 relative p-2 -mr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2 rounded-sm",
-              logoOnDark ? "text-paper" : "text-ink"
+              onDarkMenu ? "text-paper" : "text-ink"
             )}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-expanded={mobileMenuOpen}

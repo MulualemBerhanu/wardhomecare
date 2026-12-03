@@ -65,7 +65,7 @@ function ServicesHero() {
       <div className="absolute inset-0 bg-gradient-to-t from-night/75 via-night/10 to-night/30" />
       <div className="relative z-10 flex min-h-[100svh] items-end">
         <div className="container-wide w-full pb-28 pt-32">
-          <p className="font-sans text-[11px] font-medium uppercase tracking-[0.34em] text-paper/75">What we do</p>
+          <p className="hero-eyebrow font-sans">What we do</p>
           <h1 className="mt-5 max-w-5xl font-serif text-[clamp(52px,7vw,108px)] leading-[0.9] tracking-tight">
             <RevealText immediate>24-Hour</RevealText>
             <RevealText immediate delay={0.12} className="italic text-ivory">

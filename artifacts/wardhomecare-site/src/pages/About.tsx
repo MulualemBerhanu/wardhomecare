@@ -40,7 +40,7 @@ export default function About() {
     const link = document.createElement('link');
     link.rel = 'preload';
     link.as = 'image';
-    link.href = '/images/homes/living.webp';
+    link.href = '/images/homes/autumn.webp';
     link.type = 'image/webp';
     document.head.appendChild(link);
     return () => link.remove();
@@ -77,19 +77,21 @@ function AboutHero() {
       <motion.div className="absolute inset-[-6%]" style={{ y: imageY }}>
         <CampaignImage
           folder="homes"
-          name="living"
+          name="autumn"
           priority
-          alt="A living room with a white brick fireplace and a view through to the dining table"
-          className="object-[center_45%]"
+          alt="A caregiver walking beside an older man with a cane toward a house on an autumn day"
+          className="object-[42%_58%]"
         />
       </motion.div>
       <div className="absolute inset-0 bg-gradient-to-t from-night/80 via-night/10 to-night/25" />
       <div className="relative z-10 flex min-h-[100svh] items-end">
         <div className="container-wide w-full pb-28 pt-32">
-          <p className="font-sans text-[11px] font-medium uppercase tracking-[0.34em] text-paper/75">About</p>
-          <h1 className="mt-5 max-w-4xl font-serif text-[clamp(56px,8vw,120px)] leading-[0.88] tracking-tight">
-            <RevealText immediate>Who we</RevealText>
-            <RevealText immediate delay={0.12} className="italic text-ivory">
+          <p className="hero-eyebrow font-sans">About</p>
+          <h1 className="mt-5 whitespace-nowrap font-serif text-[clamp(42px,8.5vw,112px)] leading-none tracking-tight">
+            <RevealText immediate className="inline">
+              Who we{' '}
+            </RevealText>
+            <RevealText immediate delay={0.12} className="inline italic text-ivory">
               are.
             </RevealText>
           </h1>
