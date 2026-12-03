@@ -15,20 +15,18 @@ export type SteamSource = {
   maxWidth: number;
 };
 
-type Ribbon = {
+type Wisp = {
   phase: number;
   speed: number;
   freq: number;
   amp: number;
   offset: number;
   weight: number;
-  alpha: number;
 };
 
-const RIBBONS: Ribbon[] = [
-  { phase: 0.15, speed: 0.85, freq: 0.95, amp: 0.2, offset: -0.08, weight: 1.2, alpha: 0.82 },
-  { phase: 2.4, speed: 0.62, freq: 1.15, amp: 0.26, offset: 0.08, weight: 1, alpha: 0.66 },
-  { phase: 4.2, speed: 1.05, freq: 0.75, amp: 0.14, offset: 0, weight: 0.8, alpha: 0.5 },
+const WISPS: Wisp[] = [
+  { phase: 0.2, speed: 0.32, freq: 0.9, amp: 0.22, offset: -0.04, weight: 1 },
+  { phase: 2.6, speed: 0.24, freq: 1.15, amp: 0.18, offset: 0.06, weight: 0.72 },
 ];
 
 function hash(ix: number, iy: number) {
@@ -74,59 +72,53 @@ function pixelRatio(viewport: number) {
   return Math.min(2, dpr);
 }
 
+function smoothstep(edge0: number, edge1: number, value: number) {
+  const t = Math.max(0, Math.min(1, (value - edge0) / (edge1 - edge0)));
+  return t * t * (3 - 2 * t);
+}
+
 function makeVapor() {
-  const size = 160;
+  const size = 128;
   const sprite = document.createElement('canvas');
   sprite.width = size;
   sprite.height = size;
   const ctx = sprite.getContext('2d');
   if (!ctx) return sprite;
   const glow = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-  glow.addColorStop(0, 'rgba(238, 244, 247, 0.7)');
-  glow.addColorStop(0.28, 'rgba(220, 230, 236, 0.55)');
-  glow.addColorStop(0.62, 'rgba(200, 212, 220, 0.16)');
-  glow.addColorStop(1, 'rgba(200, 212, 220, 0)');
+  glow.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+  glow.addColorStop(0.28, 'rgba(255, 255, 255, 0.38)');
+  glow.addColorStop(0.62, 'rgba(255, 255, 255, 0.08)');
+  glow.addColorStop(1, 'rgba(255, 255, 255, 0)');
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, size, size);
   return sprite;
 }
 
-function ribbonPoint(ribbon: Ribbon, t: number, width: number, height: number, time: number) {
-  const sway = Math.sin(t * ribbon.freq * Math.PI * 2 - time * ribbon.speed + ribbon.phase);
-  const curl = Math.sin(t * ribbon.freq * Math.PI * 3.2 - time * ribbon.speed * 0.65 + ribbon.phase * 1.3);
-  const spread = 0.2 + t * 0.8;
-  const drift = noise2(ribbon.phase, time * 0.12 + t * 1.2) - 0.5;
-  const x = width * (0.5 + ribbon.offset) + (sway * 0.8 + curl * 0.2 + drift * 0.25) * ribbon.amp * width * spread;
-  const y = height * (0.9 - t * 0.86);
+function wispPoint(wisp: Wisp, t: number, width: number, height: number, time: number) {
+  const sway = Math.sin(t * wisp.freq * Math.PI * 1.6 - time * wisp.speed + wisp.phase);
+  const kink = Math.sin(t * Math.PI * 2.4 - time * wisp.speed * 0.55 + wisp.phase * 1.4);
+  const wander = noise2(wisp.phase * 2.1, time * 0.08 + t * 1.1) - 0.5;
+  const spread = 0.2 + t * 0.9;
+  const x =
+    width * (0.5 + wisp.offset * (0.25 + t)) + (sway * 0.82 + kink * 0.22 + wander * 0.16) * wisp.amp * width * spread;
+  const y = height * (0.9 - t * 0.78);
   return [x, y] as const;
 }
 
-function drawRibbon(
-  ctx: CanvasRenderingContext2D,
-  sprite: HTMLCanvasElement,
-  ribbon: Ribbon,
-  width: number,
-  height: number,
-  time: number,
-) {
-  const steps = width < 120 ? 36 : 52;
-  let previousX = width * 0.5;
-  let previousY = height;
+function drawWisp(ctx: CanvasRenderingContext2D, sprite: HTMLCanvasElement, wisp: Wisp, width: number, height: number, time: number) {
+  const steps = width < 120 ? 42 : 64;
   for (let step = 0; step <= steps; step += 1) {
     const t = step / steps;
-    const [x, y] = ribbonPoint(ribbon, t, width, height, time);
-    const angle = Math.atan2(y - previousY, x - previousX);
-    const thickness = width * (0.42 + t * 0.2) * ribbon.weight;
-    const body = Math.pow(1 - t, 0.35);
-    const lift = Math.min(1, 0.7 + t * 1.6);
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(angle + Math.PI / 2);
-    ctx.globalAlpha = Math.max(0, Math.min(0.9, ribbon.alpha * body * lift));
-    ctx.drawImage(sprite, -thickness / 2, -thickness * 0.85, thickness, thickness * 1.15);
-    ctx.restore();
-    previousX = x;
-    previousY = y;
+    const [x, y] = wispPoint(wisp, t, width, height, time);
+    const emerge = smoothstep(0.03, 0.16, t);
+    const dissolve = 1 - smoothstep(0.66, 1, t);
+    const lump = 0.8 + 0.2 * Math.sin(t * 5.2 - time * 0.7 + wisp.phase);
+    const body = emerge * dissolve * lump;
+    if (body <= 0.02) continue;
+    const breathe = 0.9 + 0.1 * Math.sin(t * 3.4 + wisp.phase);
+    const thickness = width * (0.2 + t * 0.1) * wisp.weight * breathe;
+    ctx.globalAlpha = Math.min(0.2, 0.14 * body);
+    ctx.drawImage(sprite, x - thickness / 2, y - thickness * 0.32, thickness, thickness * 0.64);
   }
 }
 
@@ -216,8 +208,8 @@ export function CoffeeSteamEffect({ sources }: { sources: SteamSource[] }) {
       }
 
       const dpr = pixelRatio(window.innerWidth);
-      const nextW = Math.max(88, cup * 1.15);
-      const nextH = Math.max(170, cup * 2.35);
+      const nextW = Math.max(88, cup * 1.2);
+      const nextH = Math.max(150, cup * 1.7);
       cssWidth = nextW;
       cssHeight = nextH;
       canvas.style.visibility = reduce ? 'hidden' : 'visible';
@@ -245,13 +237,15 @@ export function CoffeeSteamEffect({ sources }: { sources: SteamSource[] }) {
       ctx.globalAlpha = 1;
       const gust = noise2(time * 0.2, 2.2) - 0.5;
       ctx.translate(gust * cssWidth * 0.03, 0);
-      RIBBONS.forEach((ribbon) => drawRibbon(ctx, vapor, ribbon, cssWidth, cssHeight, time));
+      ctx.filter = `blur(${Math.max(1.25, cssWidth * 0.012)}px)`;
+      WISPS.forEach((wisp) => drawWisp(ctx, vapor, wisp, cssWidth, cssHeight, time));
+      ctx.filter = 'none';
       ctx.globalAlpha = 1;
       ctx.globalCompositeOperation = 'destination-in';
       const mask = ctx.createLinearGradient(0, 0, 0, cssHeight);
       mask.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      mask.addColorStop(0.16, 'rgba(0, 0, 0, 0.45)');
-      mask.addColorStop(0.4, 'rgba(0, 0, 0, 1)');
+      mask.addColorStop(0.06, 'rgba(0, 0, 0, 0.25)');
+      mask.addColorStop(0.16, 'rgba(0, 0, 0, 1)');
       mask.addColorStop(0.86, 'rgba(0, 0, 0, 1)');
       mask.addColorStop(0.94, 'rgba(0, 0, 0, 0)');
       mask.addColorStop(1, 'rgba(0, 0, 0, 0)');
