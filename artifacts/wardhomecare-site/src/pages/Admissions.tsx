@@ -22,10 +22,13 @@ export default function Admissions() {
         folder="homes"
         name="yard"
         alt="A backyard with a blue cottage, a white arbor, flower beds, and a large evergreen"
+        singleLine
         title={
           <>
-            <RevealText immediate>Finding the</RevealText>
-            <RevealText immediate delay={0.12} className="italic text-ivory">
+            <RevealText immediate className="inline">
+              Finding the{' '}
+            </RevealText>
+            <RevealText immediate delay={0.12} className="inline italic text-ivory">
               right fit.
             </RevealText>
           </>

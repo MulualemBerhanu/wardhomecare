@@ -94,9 +94,11 @@ function CareersHero() {
       <div className="relative z-10 flex min-h-[100svh] items-end">
         <div className="container-wide w-full pb-28 pt-32">
           <p className="hero-eyebrow font-sans">Careers</p>
-          <h1 className="mt-5 max-w-4xl font-serif text-[clamp(56px,8vw,120px)] leading-[0.88] tracking-tight">
-            <RevealText immediate>Join the</RevealText>
-            <RevealText immediate delay={0.12} className="italic text-ivory">
+          <h1 className="mt-5 whitespace-nowrap font-serif text-[clamp(40px,8vw,104px)] leading-none tracking-tight">
+            <RevealText immediate className="inline">
+              Join the{' '}
+            </RevealText>
+            <RevealText immediate delay={0.12} className="inline italic text-ivory">
               WHC team.
             </RevealText>
           </h1>

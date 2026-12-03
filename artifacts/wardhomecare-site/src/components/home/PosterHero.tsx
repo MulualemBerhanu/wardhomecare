@@ -11,12 +11,14 @@ export function PosterHero({
   folder,
   name,
   alt,
+  singleLine = false,
 }: {
   label: string;
   title: ReactNode;
   folder: string;
   name: string;
   alt: string;
+  singleLine?: boolean;
 }) {
   useEffect(() => {
     const link = document.createElement('link');
@@ -43,7 +45,15 @@ export function PosterHero({
       <div className="relative z-10 flex min-h-[100svh] items-end">
         <div className="container-wide w-full pb-28 pt-32">
           <p className="hero-eyebrow font-sans">{label}</p>
-          <h1 className="mt-5 max-w-5xl font-serif text-[clamp(56px,8vw,120px)] leading-[0.88] tracking-tight">{title}</h1>
+          <h1
+            className={
+              singleLine
+                ? 'mt-5 whitespace-nowrap font-serif text-[clamp(40px,8vw,104px)] leading-none tracking-tight'
+                : 'mt-5 max-w-5xl font-serif text-[clamp(56px,8vw,120px)] leading-[0.88] tracking-tight'
+            }
+          >
+            {title}
+          </h1>
         </div>
       </div>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20">
