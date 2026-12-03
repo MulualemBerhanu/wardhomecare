@@ -140,6 +140,26 @@
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }
 
+/* One continuous ivory field. Stacked sections share it, so the wash does not restart. */
+section.bg-ivory {
+  background-color: #f3efe6;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 1000' fill='none'%3E%3Ccircle cx='1040' cy='460' r='250' stroke='%23ffffff' stroke-opacity='0.55' stroke-width='1.15'/%3E%3Ccircle cx='1080' cy='500' r='390' stroke='%23cbbda9' stroke-opacity='0.7' stroke-width='1.15'/%3E%3Ccircle cx='1120' cy='530' r='530' stroke='%23cbbda9' stroke-opacity='0.45' stroke-width='1.15'/%3E%3Ccircle cx='1160' cy='560' r='680' stroke='%23e4d8c8' stroke-opacity='0.8' stroke-width='1.15'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 8% 0%, rgba(255, 255, 255, 0.92) 0%, transparent 42%),
+    radial-gradient(ellipse at 100% 115%, rgba(168, 140, 102, 0.16) 0%, transparent 46%),
+    linear-gradient(162deg, #fbf7f1 0%, #f4eee6 38%, #ebe2d4 72%, #e3d6c4 100%);
+  background-repeat: no-repeat;
+  background-position: right -6vw center, center, center, center;
+  background-size: min(92rem, 150vw) auto, auto, auto, auto;
+  background-attachment: fixed;
+}
+
+@media (max-width: 767px) {
+  section.bg-ivory {
+    background-attachment: scroll;
+  }
+}
+
 .hero-eyebrow {
   font-size: 13px;
   font-weight: 600;
