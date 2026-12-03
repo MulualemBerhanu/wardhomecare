@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'wouter';
+import { Award, HandHeart, Heart, UserRound, type LucideIcon } from 'lucide-react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { SEO } from '@/components/SEO';
 import { CurveDefs, OrganicSectionBottom, OrganicSectionTop } from '@/components/home/curves';
@@ -9,7 +10,12 @@ import { CampaignImage, Magnetic, RevealText } from '@/components/home/motion';
 const IVORY = '#f3efe6';
 const FOREST = '#24302a';
 
-const VALUES = ['Compassionate', 'Respectful', 'Person-centered', 'High-quality'] as const;
+const VALUES = [
+  { label: 'Compassionate', icon: Heart },
+  { label: 'Respectful', icon: HandHeart },
+  { label: 'Person-centered', icon: UserRound },
+  { label: 'High-quality', icon: Award },
+] as const satisfies readonly { label: string; icon: LucideIcon }[];
 
 const STANDARDS = [
   {
@@ -238,12 +244,15 @@ function Values() {
           <RevealText>We are here to make every resident feel valued, safe, and at home.</RevealText>
         </h2>
         <ul className="mt-14 grid gap-px bg-ink/10 sm:grid-cols-2 lg:grid-cols-4">
-          {VALUES.map((value, index) => (
-            <li key={value} className="bg-paper px-1 py-8">
-              <p className="font-sans text-[10px] font-medium uppercase tracking-[0.24em] text-moss">0{index + 1}</p>
-              <p className="mt-4 font-serif text-[clamp(28px,2.4vw,36px)] italic leading-none">{value}</p>
-            </li>
-          ))}
+          {VALUES.map((value) => {
+            const Icon = value.icon;
+            return (
+              <li key={value.label} className="bg-paper px-1 py-8">
+                <Icon className="h-6 w-6 text-moss" strokeWidth={1.5} aria-hidden />
+                <p className="mt-4 font-serif text-[clamp(28px,2.4vw,36px)] italic leading-none">{value.label}</p>
+              </li>
+            );
+          })}
         </ul>
         <p className="mt-8 max-w-xl text-base font-light leading-relaxed text-ink-soft">
           Through compassionate, respectful, person-centered, and high-quality residential care.

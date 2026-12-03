@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { CalendarCheck, Car, IdCard, Languages, PiggyBank, ShieldCheck, Stethoscope, type LucideIcon } from 'lucide-react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { SEO } from '@/components/SEO';
 import { ApplicationForm } from '@/components/careers/ApplicationForm';
@@ -9,6 +10,19 @@ import { CAREERS } from '@/lib/brand';
 
 const IVORY = '#f3efe6';
 const FOREST = '#24302a';
+
+const PERK_ICONS: Record<(typeof CAREERS.perks)[number], LucideIcon> = {
+  '401K Retirement and Savings': PiggyBank,
+  'Paid Time Off & Sick Pay': CalendarCheck,
+  'Medical, Dental, Vision insurance': Stethoscope,
+};
+
+const REQUIREMENT_ICONS: Record<(typeof CAREERS.requirements)[number], LucideIcon> = {
+  'Must be at least 18 years old': IdCard,
+  'Pass a Department of Human Services background check': ShieldCheck,
+  'Be able to read, write and speak fluent English': Languages,
+  'A clean DMV driving record check (optional depending on position)': Car,
+};
 
 export default function Careers() {
   useEffect(() => {
@@ -116,21 +130,29 @@ function Role() {
           <div>
             <p className="font-sans text-[11px] font-medium uppercase tracking-[0.22em] text-moss">Perks</p>
             <ul className="mt-5 space-y-4">
-              {CAREERS.perks.map((perk) => (
-                <li key={perk} className="text-base font-light leading-relaxed">
-                  {perk}
-                </li>
-              ))}
+              {CAREERS.perks.map((perk) => {
+                const Icon = PERK_ICONS[perk];
+                return (
+                  <li key={perk} className="flex items-start gap-3 text-base font-light leading-relaxed">
+                    <Icon className="mt-0.5 h-5 w-5 shrink-0 text-moss" strokeWidth={1.5} aria-hidden />
+                    <span>{perk}</span>
+                  </li>
+                );
+              })}
             </ul>
           </div>
           <div>
             <p className="font-sans text-[11px] font-medium uppercase tracking-[0.22em] text-moss">Requirements</p>
             <ul className="mt-5 space-y-4">
-              {CAREERS.requirements.map((item) => (
-                <li key={item} className="text-base font-light leading-relaxed">
-                  {item}
-                </li>
-              ))}
+              {CAREERS.requirements.map((item) => {
+                const Icon = REQUIREMENT_ICONS[item];
+                return (
+                  <li key={item} className="flex items-start gap-3 text-base font-light leading-relaxed">
+                    <Icon className="mt-0.5 h-5 w-5 shrink-0 text-moss" strokeWidth={1.5} aria-hidden />
+                    <span>{item}</span>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </div>

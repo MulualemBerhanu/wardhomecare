@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'wouter';
+import { Brain, Handshake, HeartPulse, House, Route, Shield, Users, type LucideIcon } from 'lucide-react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { SEO } from '@/components/SEO';
 import { CurveDefs, OrganicSectionBottom, OrganicSectionTop } from '@/components/home/curves';
@@ -9,6 +10,16 @@ import { SUPPORT_SERVICES } from '@/lib/brand';
 
 const IVORY = '#f3efe6';
 const FOREST = '#24302a';
+
+const SERVICE_ICONS: Record<(typeof SUPPORT_SERVICES)[number], LucideIcon> = {
+  'Daily Living Assistance': House,
+  'Health and wellness support': HeartPulse,
+  'Behavioral and emotional support': Brain,
+  'Community integration': Users,
+  'Independence and life skills development': Route,
+  'Individualized support and supervision': Shield,
+  'Family and Care Team Collaboration': Handshake,
+};
 
 const FACTS = [
   { label: 'First home', value: 'November 2020', note: 'Marion County' },
@@ -163,16 +174,19 @@ function SupportServices() {
             We believe a residential care home should feel like a home, not an institution. Trained and dedicated staff provide around-the-clock assistance based on each individual’s needs, preferences, goals, and Individual Support Plan (ISP).
           </p>
         </div>
-        <ol className="mt-14 border-t border-ivory/15">
-          {SUPPORT_SERVICES.map((item, index) => (
-            <li key={item} className="grid grid-cols-[auto_1fr] items-baseline gap-6 border-b border-ivory/15 py-6 sm:gap-10 sm:py-8">
-              <span className="font-sans text-[11px] font-medium uppercase tracking-[0.24em] text-sand">
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <span className="font-serif text-[clamp(28px,3.2vw,44px)] leading-none tracking-tight">{item}</span>
-            </li>
-          ))}
-        </ol>
+        <ul className="mt-14 border-t border-ivory/15">
+          {SUPPORT_SERVICES.map((item) => {
+            const Icon = SERVICE_ICONS[item];
+            return (
+              <li key={item} className="grid grid-cols-[auto_1fr] items-center gap-4 border-b border-ivory/15 py-6 sm:gap-8 sm:py-8">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full border border-sand/40 text-sand">
+                  <Icon className="h-5 w-5" strokeWidth={1.5} aria-hidden />
+                </span>
+                <span className="font-serif text-[clamp(26px,3.2vw,44px)] leading-[1.05] tracking-tight">{item}</span>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );
