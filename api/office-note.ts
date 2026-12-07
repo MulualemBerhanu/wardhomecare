@@ -41,7 +41,7 @@ function parseNote(input: Record<string, unknown>): Note | null {
   return { subject, name, email, message };
 }
 
-function lines(value: unknown, count: number, map: (item: Record<string, unknown>) => Record<string, string>) {
+function lines<T>(value: unknown, count: number, map: (item: Record<string, unknown>) => T): T[] {
   if (!Array.isArray(value)) return [];
   return value.slice(0, count).map((item) => {
     const record = item && typeof item === 'object' ? (item as Record<string, unknown>) : {};
