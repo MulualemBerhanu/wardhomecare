@@ -99,6 +99,12 @@ function parseApplication(input: Record<string, unknown>): ApplicationRecord | n
   return application;
 }
 
+type MailFetch = {
+  ok: boolean;
+  status: number;
+  text: () => Promise<string>;
+};
+
 async function postMail(
   apiKey: string,
   payload: {
@@ -111,11 +117,13 @@ async function postMail(
     attachments?: { filename: string; content: string }[];
   },
 ) {
-  const response = await fetch('https://api.resend.com/emails', {
+  // Vercel's checker types the global Response as an empty object, so the
+  // status fields are read through this local shape.
+  const response = (await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
-  });
+  } as RequestInit)) as MailFetch;
   if (!response.ok) {
     const detail = await response.text();
     console.error('Resend refused a message', response.status, detail.slice(0, 400));
