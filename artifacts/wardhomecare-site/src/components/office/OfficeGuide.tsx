@@ -232,7 +232,9 @@ export function OfficeGuide() {
           setOpen(true);
         }}
       >
-        <img src="/images/brand/logo.png" alt="" className="h-8 w-auto" draggable={false} />
+        <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-ivory">
+          <img src="/images/brand/mark.webp" alt="" className="h-8 w-8 object-contain" draggable={false} />
+        </span>
         <span className="font-sans text-[11px] font-medium uppercase tracking-[0.18em]">Ask</span>
       </button>
 

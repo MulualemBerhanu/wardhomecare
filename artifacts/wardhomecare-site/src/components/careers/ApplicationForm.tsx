@@ -1,6 +1,7 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { CONTACT } from '@/lib/brand';
+import { sendOfficeEmail } from '@/lib/officeMail';
 
 const STEPS = ['Personal', 'Employment', 'Education', 'Experience', 'References', 'Certification'] as const;
 
@@ -89,6 +90,7 @@ export function ApplicationForm() {
   const [form, setForm] = useState<Application>(emptyApplication);
   const [error, setError] = useState('');
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
+  const [copySent, setCopySent] = useState(false);
 
   function patch(partial: Partial<Application>) {
     setForm((current) => ({ ...current, ...partial }));
@@ -144,19 +146,16 @@ export function ApplicationForm() {
     setStatus('sending');
     setError('');
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(CONTACT.email)}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          _subject: `Employment application — ${form.firstName.trim()} ${form.lastName.trim()}`,
-          _template: 'box',
-          _captcha: 'false',
-          name: `${form.firstName.trim()} ${form.lastName.trim()}`,
-          email: form.email.trim(),
-          message: formatApplication(form),
-        }),
+      const name = `${form.firstName.trim()} ${form.lastName.trim()}`;
+      const result = await sendOfficeEmail({
+        kind: 'application',
+        subject: `Employment application — ${name}`,
+        name,
+        email: form.email.trim(),
+        message: 'Employment application attached.',
+        application: form,
       });
-      if (!response.ok) throw new Error('Mail service declined the application.');
+      setCopySent(result.copySent);
       setStatus('sent');
     } catch {
       setStatus('failed');
@@ -170,7 +169,9 @@ export function ApplicationForm() {
         <p className="font-sans text-[11px] font-medium uppercase tracking-[0.28em] text-moss">Application sent</p>
         <h2 className="mt-4 font-serif text-4xl leading-tight tracking-tight">Thank you, {form.firstName.trim()}.</h2>
         <p className="mt-4 max-w-xl text-base font-light leading-relaxed text-ink-soft">
-          Your employment application was emailed to {CONTACT.email}. It is not saved on this website. If this is the first application the office receives this way, they may need to confirm the mailbox once before later applications arrive.
+          {copySent
+            ? 'The office has your application. A copy, with the PDF, was sent to your email. Nothing is stored on this website.'
+            : `The office has your application. A copy could not be sent to your email. You can call ${CONTACT.phones.cellPrimary}. Nothing is stored on this website.`}
         </p>
       </div>
     );
@@ -400,7 +401,7 @@ function Certification({ form, patch }: { form: Application; patch: (partial: Pa
         <Field id="signature-date" label="Date" type="date" value={form.signatureDate} onChange={(signatureDate) => patch({ signatureDate })} required />
       </div>
       <p className="text-sm font-light leading-relaxed text-ink-soft">
-        Submitting emails this application to {CONTACT.email}. Nothing is stored on this website.
+        Submitting emails this application to the office and a PDF copy to you. Nothing is stored on this website.
       </p>
     </div>
   );
@@ -545,57 +546,4 @@ function Area({
 
 function replace<T>(items: T[], index: number, next: T) {
   return items.map((item, i) => (i === index ? next : item));
-}
-
-function formatApplication(form: Application) {
-  const yesNo = (value: YesNo) => (value === 'yes' ? 'Yes' : value === 'no' ? 'No' : '');
-  const schools = form.schools.filter((item) => item.school || item.subjects || item.degree);
-  const jobs = form.jobs.filter((item) => item.employer || item.position || item.dates || item.reason);
-  const references = form.references.filter((item) => item.nameAddress || item.phone || item.relationship);
-  return [
-    'APPLICATION FOR EMPLOYMENT',
-    `Date: ${form.date}`,
-    '',
-    'PERSONAL INFORMATION',
-    `Last name: ${form.lastName}`,
-    `First name: ${form.firstName}`,
-    `Middle: ${form.middle}`,
-    `Address: ${form.address}`,
-    `City: ${form.city}`,
-    `State: ${form.state}`,
-    `Zip: ${form.zip}`,
-    `Phone: ${form.phone}`,
-    `Email: ${form.email}`,
-    '',
-    'EMPLOYMENT INFORMATION',
-    `Position applied for: ${form.position}`,
-    `Currently employed: ${yesNo(form.employed)}`,
-    form.employed === 'yes' ? `Employer’s name: ${form.employerName}` : '',
-    form.employed === 'yes' ? `Employer’s address: ${form.employerAddress}` : '',
-    form.employed === 'yes' ? `How long with current employer: ${form.howLong}` : '',
-    `Report for work: ${form.reportDate}`,
-    `Dismissed or asked to resign: ${yesNo(form.dismissed)}`,
-    `Convicted of a crime: ${yesNo(form.convicted)}`,
-    `Founded or substantiated for abuse: ${yesNo(form.abuse)}`,
-    `Explanation: ${form.explain}`,
-    '',
-    'EDUCATION',
-    ...schools.map((item, index) => `${index + 1}. ${item.school} | ${item.subjects} | ${item.degree}`),
-    '',
-    'EMPLOYMENT EXPERIENCE',
-    ...jobs.map((item, index) => `${index + 1}. ${item.employer} | ${item.position} | ${item.dates} | ${item.reason}`),
-    '',
-    'REFERENCES',
-    ...references.map((item, index) => `${index + 1}. ${item.nameAddress} | ${item.phone} | ${item.relationship}`),
-    '',
-    'ADDITIONAL SKILLS AND TRAINING',
-    form.skills,
-    '',
-    'CERTIFICATION',
-    CERTIFICATION,
-    `Signature: ${form.signature}`,
-    `Date: ${form.signatureDate}`,
-  ]
-    .filter((line) => line !== '')
-    .join('\n');
 }

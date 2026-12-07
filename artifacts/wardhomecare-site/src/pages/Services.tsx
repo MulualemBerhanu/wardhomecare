@@ -1,24 +1,45 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'wouter';
-import { Brain, Handshake, HeartPulse, House, Route, Shield, Users, type LucideIcon } from 'lucide-react';
+import { Brain, Handshake, HeartPulse, House, Route, Shield, TriangleAlert, Users, type LucideIcon } from 'lucide-react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { SEO } from '@/components/SEO';
 import { CurveDefs, OrganicSectionBottom, OrganicSectionTop } from '@/components/home/curves';
 import { PageProgress } from '@/components/home/experience';
 import { CampaignImage, Magnetic, RevealText } from '@/components/home/motion';
-import { SUPPORT_SERVICES } from '@/lib/brand';
+import { SAFETY, SUPPORT_SERVICES } from '@/lib/brand';
 
 const IVORY = '#f3efe6';
 const FOREST = '#24302a';
 
-const SERVICE_ICONS: Record<(typeof SUPPORT_SERVICES)[number], LucideIcon> = {
-  'Daily Living Assistance': House,
-  'Health and wellness support': HeartPulse,
-  'Behavioral and emotional support': Brain,
-  'Community integration': Users,
-  'Independence and life skills development': Route,
-  'Individualized support and supervision': Shield,
-  'Family and Care Team Collaboration': Handshake,
+const SERVICE_DETAILS: Record<(typeof SUPPORT_SERVICES)[number], { icon: LucideIcon; note: string }> = {
+  'Daily Living Assistance': {
+    icon: House,
+    note: 'Help with the routines of a real home, shaped around each person’s needs and preferences.',
+  },
+  'Health and wellness support': {
+    icon: HeartPulse,
+    note: 'Support that stays close to each person’s health, in homes near medical providers in Northeast Salem.',
+  },
+  'Behavioral and emotional support': {
+    icon: Brain,
+    note: 'Staff are trained to support adults with I/DD and co-occurring mental health needs, including trauma histories and behavioral health crises.',
+  },
+  'Community integration': {
+    icon: Users,
+    note: 'Residents get out into the community every day, close to parks, day programs, shopping, and recreation.',
+  },
+  'Independence and life skills development': {
+    icon: Route,
+    note: 'Person-centered support that encourages independence, choice, and the skills of daily life.',
+  },
+  'Individualized support and supervision': {
+    icon: Shield,
+    note: 'Around-the-clock assistance guided by each person’s needs, preferences, goals, and Individual Support Plan, with awake overnight coverage.',
+  },
+  'Family and Care Team Collaboration': {
+    icon: Handshake,
+    note: 'Direct communication with the person and every member of their care team.',
+  },
 };
 
 const FACTS = [
@@ -162,31 +183,62 @@ function SupportServices() {
     <section className="relative bg-forest text-ivory">
       <OrganicSectionTop fill={FOREST} variant="swoop" className="-mt-16 md:-mt-28" />
       <div className="container-wide pb-28 lg:pb-40">
-        <div className="max-w-3xl">
-          <p className="font-sans text-[11px] font-medium uppercase tracking-[0.28em] text-sand">Residential support services</p>
-          <h2 className="mt-4 font-serif text-[clamp(40px,5vw,72px)] leading-[0.95] tracking-tight">
-            <RevealText>A home,</RevealText>
-            <RevealText delay={0.1} className="italic">
-              not an institution.
-            </RevealText>
-          </h2>
-          <p className="mt-6 max-w-2xl text-base font-light leading-relaxed text-ivory/75">
-            We believe a residential care home should feel like a home, not an institution. Trained and dedicated staff provide around-the-clock assistance based on each individual’s needs, preferences, goals, and Individual Support Plan (ISP).
+        <div className="lg:grid lg:grid-cols-12 lg:gap-x-16">
+          <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
+            <p className="font-sans text-[11px] font-medium uppercase tracking-[0.28em] text-sand">Residential support services</p>
+            <h2 className="mt-4 font-serif text-[clamp(40px,5vw,72px)] leading-[0.95] tracking-tight">
+              <RevealText>A home,</RevealText>
+              <RevealText delay={0.1} className="italic">
+                not an institution.
+              </RevealText>
+            </h2>
+            <p className="mt-6 max-w-md text-base font-light leading-relaxed text-ivory/75">
+              We believe a residential care home should feel like a home, not an institution. Trained and dedicated staff provide around-the-clock assistance based on each individual’s needs, preferences, goals, and Individual Support Plan (ISP).
+            </p>
+          </div>
+          <ul className="mt-14 border-t border-ivory/15 lg:col-span-8 lg:mt-1">
+            {SUPPORT_SERVICES.map((item, index) => {
+              const { icon: Icon, note } = SERVICE_DETAILS[item];
+              return (
+                <li key={item} className="border-b border-ivory/15 py-7 sm:py-8 lg:py-10">
+                  <div className="flex items-start gap-4 sm:gap-6 lg:gap-8">
+                    <span className="hidden w-11 shrink-0 pt-2 font-serif text-2xl leading-none text-sand/80 lg:block" aria-hidden>
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-sand/40 text-sand">
+                      <Icon className="h-5 w-5" strokeWidth={1.5} aria-hidden />
+                    </span>
+                    <div className="min-w-0 flex-1 pt-1 lg:pt-1.5">
+                      <p className="font-serif text-sm leading-none text-sand/75 lg:hidden" aria-hidden>
+                        {String(index + 1).padStart(2, '0')}
+                      </p>
+                      <h3 className="mt-2 font-serif text-[clamp(26px,3vw,40px)] leading-[1.08] tracking-tight text-balance lg:mt-0">
+                        {item}
+                      </h3>
+                      <p className="mt-3 max-w-xl text-[15px] font-light leading-relaxed text-ivory/72 sm:text-base">{note}</p>
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+        <div className="mt-12 grid items-center gap-6 rounded-[1.75rem] border border-sand/35 bg-night/25 px-7 py-8 sm:grid-cols-[auto_1fr] sm:gap-8 sm:px-10 sm:py-10">
+          <span className="flex h-14 w-14 items-center justify-center rounded-full border border-sand/50 text-sand">
+            <TriangleAlert className="h-6 w-6" strokeWidth={1.5} aria-hidden />
+          </span>
+          <p className="max-w-3xl text-base font-light leading-relaxed text-ivory/80">
+            People who provide these services are mandatory reporters of suspected abuse of adults with intellectual or developmental disabilities. Call{' '}
+            <a className="text-ivory link-editorial pb-0.5" href={SAFETY.abuse.phoneHref}>
+              {SAFETY.abuse.phone}
+            </a>
+            . If someone is in danger now, call{' '}
+            <a className="text-ivory link-editorial pb-0.5" href="tel:911">
+              911
+            </a>
+            .
           </p>
         </div>
-        <ul className="mt-14 border-t border-ivory/15">
-          {SUPPORT_SERVICES.map((item) => {
-            const Icon = SERVICE_ICONS[item];
-            return (
-              <li key={item} className="grid grid-cols-[auto_1fr] items-center gap-4 border-b border-ivory/15 py-6 sm:gap-8 sm:py-8">
-                <span className="flex h-11 w-11 items-center justify-center rounded-full border border-sand/40 text-sand">
-                  <Icon className="h-5 w-5" strokeWidth={1.5} aria-hidden />
-                </span>
-                <span className="font-serif text-[clamp(26px,3.2vw,44px)] leading-[1.05] tracking-tight">{item}</span>
-              </li>
-            );
-          })}
-        </ul>
       </div>
     </section>
   );

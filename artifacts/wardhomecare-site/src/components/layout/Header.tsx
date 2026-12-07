@@ -95,7 +95,7 @@ export function Header() {
       <header
         className={cn(
           "fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
-          isScrolled ? "bg-ivory/80 backdrop-blur-xl border-b border-ink/10 py-3" : "bg-ivory/35 backdrop-blur-md py-7"
+          isScrolled ? "bg-ivory/80 backdrop-blur-xl border-b border-ink/10 py-2" : "bg-ivory/35 backdrop-blur-md py-3"
         )}
       >
         <div className="container-wide flex items-center justify-between">
@@ -114,7 +114,10 @@ export function Header() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: reduceMotion ? 0 : 0.7, ease: [0.16, 1, 0.3, 1] }}
             >
-              <BrandLogo priority />
+              <BrandLogo
+                priority
+                markClassName={isScrolled ? 'h-9 sm:h-10' : 'h-11 sm:h-12'}
+              />
             </motion.span>
           </Link>
 

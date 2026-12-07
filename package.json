@@ -10,7 +10,9 @@
   },
   "private": true,
   "dependencies": {
-    "@replit/connectors-sdk": "^0.4.3"
+    "@pdf-lib/fontkit": "^1.1.1",
+    "@replit/connectors-sdk": "^0.4.3",
+    "pdf-lib": "^1.17.1"
   },
   "devDependencies": {
     "prettier": "^3.9.6",

@@ -4,5 +4,5 @@
   "installCommand": "pnpm install",
   "buildCommand": "pnpm --filter @workspace/wardhomecare-site run build",
   "outputDirectory": "artifacts/wardhomecare-site/dist/public",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
 }

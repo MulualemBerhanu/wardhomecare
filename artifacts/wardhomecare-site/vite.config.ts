@@ -1,7 +1,9 @@
+import type { IncomingMessage, ServerResponse } from 'node:http';
 import path from 'path';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
+import { deliverOfficeNote } from '../../api/office-note';
 
 import runtimeErrorOverlay from '@replit/vite-plugin-runtime-error-modal';
 
@@ -14,12 +16,70 @@ if (Number.isNaN(port) || port <= 0) {
 }
 
 const basePath = process.env.BASE_PATH ?? '/';
+process.env.WHC_FONT_DIR = path.resolve(import.meta.dirname, '../../api/fonts');
+
+function readJson(req: IncomingMessage) {
+  return new Promise<unknown>((resolve, reject) => {
+    const chunks: Buffer[] = [];
+    let size = 0;
+    req.on('data', (chunk: Buffer) => {
+      size += chunk.length;
+      if (size > 200_000) {
+        reject(new Error('too large'));
+        req.destroy();
+        return;
+      }
+      chunks.push(chunk);
+    });
+    req.on('end', () => {
+      try {
+        const raw = Buffer.concat(chunks).toString('utf8');
+        resolve(raw ? JSON.parse(raw) : {});
+      } catch (error) {
+        reject(error);
+      }
+    });
+    req.on('error', reject);
+  });
+}
+
+function officeMailDev(): Plugin {
+  return {
+    name: 'office-mail-dev',
+    configureServer(server) {
+      server.middlewares.use('/api/office-mail', async (req, res, next) => {
+        if (req.method !== 'POST') {
+          next();
+          return;
+        }
+        const response = res as ServerResponse;
+        const env = loadEnv(server.config.mode, server.config.envDir, '');
+        try {
+          const result = await deliverOfficeNote(await readJson(req), {
+            apiKey: env.RESEND_API_KEY,
+            from: env.RESEND_FROM,
+            to: env.RESEND_TO,
+          });
+          response.statusCode = result.status;
+          response.setHeader('Content-Type', 'application/json');
+          response.end(JSON.stringify(result.body));
+        } catch (error) {
+          console.error(error);
+          response.statusCode = 502;
+          response.setHeader('Content-Type', 'application/json');
+          response.end(JSON.stringify({ error: 'The message could not be sent.' }));
+        }
+      });
+    },
+  };
+}
 
 export default defineConfig({
   base: basePath,
   plugins: [
     react(),
     tailwindcss(),
+    officeMailDev(),
     runtimeErrorOverlay(),
     ...(process.env.NODE_ENV !== 'production' &&
     process.env.REPL_ID !== undefined

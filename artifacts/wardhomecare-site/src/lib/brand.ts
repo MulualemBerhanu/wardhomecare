@@ -36,6 +36,29 @@ export const CONTACT = {
   emailHref: 'mailto:info@wardhomecare.org',
 } as const;
 
+/** Official Marion County and Oregon contacts for concerns and abuse reports. */
+export const SAFETY = {
+  county: {
+    name: 'Marion County Intellectual & Developmental Disabilities',
+    phone: '503-588-5288',
+    phoneHref: 'tel:+15035885288',
+    addressLines: ['3180 Center St. NE, Suite 3360', 'Salem, Oregon 97301'],
+    complaintUrl: 'https://www.co.marion.or.us/HLT/DD/Pages/complaint.aspx',
+  },
+  licensing: {
+    name: 'Oregon Department of Human Services, Developmental Disabilities Licensing',
+    phone: '503-373-2052',
+    phoneHref: 'tel:+15033732052',
+    email: 'ddlicensing.notifications@odhsoha.oregon.gov',
+    emailHref: 'mailto:ddlicensing.notifications@odhsoha.oregon.gov',
+  },
+  abuse: {
+    phone: '1-855-503-SAFE (7233)',
+    phoneHref: 'tel:+18555037233',
+    noticeUrl: 'https://www.oregon.gov/odhs/report-abuse/pages/mandatory-reporting-adults-idd.aspx',
+  },
+} as const;
+
 export const NAV = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About' },

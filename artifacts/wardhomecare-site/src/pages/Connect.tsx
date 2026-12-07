@@ -6,6 +6,7 @@ import { PageProgress } from '@/components/home/experience';
 import { PosterHero } from '@/components/home/PosterHero';
 import { RevealText } from '@/components/home/motion';
 import { CONTACT } from '@/lib/brand';
+import { sendOfficeEmail } from '@/lib/officeMail';
 
 const OFFICE_ADDRESS = `${CONTACT.addressLines[0]}, ${CONTACT.addressLines[1]}`;
 const OFFICE_MAP_QUERY = encodeURIComponent(OFFICE_ADDRESS);
@@ -107,7 +108,9 @@ function ConnectForm() {
   const params = new URLSearchParams(search.replace(/^\?/, ''));
   const presetSubject = params.get('subject') ?? '';
   const presetMessage = params.get('message') ?? '';
-  const [status, setStatus] = useState<'idle' | 'opened'>('idle');
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
+  const [sentName, setSentName] = useState('');
+  const [copySent, setCopySent] = useState(false);
 
   useEffect(() => {
     if (!presetSubject && !presetMessage) return;
@@ -118,7 +121,7 @@ function ConnectForm() {
     return () => window.clearTimeout(frame);
   }, [presetSubject, presetMessage]);
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const firstName = String(data.get('firstName') || '').trim();
@@ -126,17 +129,24 @@ function ConnectForm() {
     const email = String(data.get('email') || '').trim();
     const subject = String(data.get('subject') || '').trim();
     const message = String(data.get('message') || '').trim();
+    if (!firstName || !lastName || !email || !subject || !message) return;
 
-    const body = [
-      `Name: ${firstName} ${lastName}`,
-      `Email: ${email}`,
-      '',
-      message,
-    ].join('\n');
-
-    const mailto = `${CONTACT.emailHref}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    window.location.href = mailto;
-    setStatus('opened');
+    const name = `${firstName} ${lastName}`;
+    setStatus('sending');
+    try {
+      const result = await sendOfficeEmail({
+        kind: 'note',
+        subject,
+        name,
+        email,
+        message,
+      });
+      setCopySent(result.copySent);
+      setSentName(firstName);
+      setStatus('sent');
+    } catch {
+      setStatus('failed');
+    }
   }
 
   return (
@@ -195,11 +205,21 @@ function ConnectForm() {
           </p>
         </div>
 
+        {status === 'sent' ? (
+          <div className="lg:col-span-6 lg:col-start-7" role="status">
+            <p className="font-sans text-[11px] font-medium uppercase tracking-[0.28em] text-moss">Note sent</p>
+            <h3 className="mt-4 font-serif text-4xl leading-tight tracking-tight">Thank you, {sentName}.</h3>
+            <p className="mt-4 max-w-xl text-base font-light leading-relaxed text-ink-soft">
+              {copySent
+                ? 'The office has your note, and a copy was sent to your email. Nothing is stored on this website.'
+                : `The office has your note. A copy could not be sent to your email. You can call ${CONTACT.phones.cellPrimary}. Nothing is stored on this website.`}
+            </p>
+          </div>
+        ) : (
         <form
           key={`${presetSubject}|${presetMessage}`}
           onSubmit={onSubmit}
           className="space-y-6 lg:col-span-6 lg:col-start-7"
-          noValidate={false}
         >
           <div className="grid gap-6 sm:grid-cols-2">
             <Field label="First Name" name="firstName" required autoComplete="given-name" />
@@ -221,19 +241,21 @@ function ConnectForm() {
           </label>
           <button
             type="submit"
-            className="inline-flex items-center justify-center rounded-full bg-ink px-10 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-paper transition-colors duration-500 hover:bg-clay focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-4"
+            disabled={status === 'sending'}
+            className="inline-flex items-center justify-center rounded-full bg-ink px-10 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-paper transition-colors duration-500 hover:bg-clay focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-4 disabled:opacity-60"
           >
-            Submit
+            {status === 'sending' ? 'Sending' : 'Submit'}
           </button>
-          {status === 'opened' && (
-            <p className="text-sm font-light leading-relaxed text-ink-soft" role="status">
-              Your email app should open with a message to {CONTACT.email}. If it does not, please email us directly.
+          {status === 'failed' ? (
+            <p className="text-sm font-light leading-relaxed text-clay" role="alert">
+              The note could not be sent. Email {CONTACT.email} or call {CONTACT.phones.cellPrimary}.
             </p>
-          )}
+          ) : null}
           <p className="text-sm font-light leading-relaxed text-ink-soft">
-            This form opens your email client to send a message to {CONTACT.email}. Nothing is stored on this website.
+            This sends your note to the office and a copy to your email. Nothing is stored on this website.
           </p>
         </form>
+        )}
         </div>
       </div>
     </section>

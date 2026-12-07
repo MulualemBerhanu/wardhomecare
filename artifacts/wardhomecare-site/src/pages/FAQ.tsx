@@ -5,7 +5,7 @@ import { PageProgress } from '@/components/home/experience';
 import { PosterHero } from '@/components/home/PosterHero';
 import { RevealText } from '@/components/home/motion';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { CONTACT } from '@/lib/brand';
+import { CONTACT, SAFETY } from '@/lib/brand';
 
 const QUESTIONS = [
   {
@@ -35,6 +35,10 @@ const QUESTIONS = [
   {
     question: 'How can I contact WHC?',
     answer: `You can reach Executive Director Abraham Zewoldie by email at ${CONTACT.email}, by cell phone at ${CONTACT.phones.cellPrimary} or ${CONTACT.phones.cellSecondary}, by home phone at ${CONTACT.phones.home}, or through the form on the Contact us page.`,
+  },
+  {
+    question: 'How do I raise a concern or report abuse?',
+    answer: `For a concern about services, call Marion County Intellectual & Developmental Disabilities at ${SAFETY.county.phone}, or Oregon Department of Human Services Developmental Disabilities Licensing at ${SAFETY.licensing.phone}. You do not have to contact Ward Home Care first. To report suspected abuse, call ${SAFETY.abuse.phone}. If someone is in danger now, call 911. The same contacts are on the Resources page and in the footer.`,
   },
 ] as const;
 

@@ -48,7 +48,7 @@ const publicPages = [
     heading: 'Information & Support',
     title: 'Resources & Support | Ward Home Care',
     description:
-      'Helpful information and external resources related to residential support and crisis services.',
+      'Crisis lines, Marion County complaint contacts, and how to report suspected abuse of an adult with I/DD.',
   },
   {
     path: '/faq',

@@ -7,7 +7,7 @@ import { CoffeeSteamEffect, type SteamSource } from '@/components/careers/Coffee
 import { CurveDefs, OrganicSectionBottom, OrganicSectionTop } from '@/components/home/curves';
 import { PageProgress } from '@/components/home/experience';
 import { RevealText } from '@/components/home/motion';
-import { CAREERS } from '@/lib/brand';
+import { CAREERS, SAFETY } from '@/lib/brand';
 
 const IVORY = '#f3efe6';
 const FOREST = '#24302a';
@@ -151,6 +151,17 @@ function Role() {
             </ul>
           </div>
         </div>
+        <p className="max-w-3xl border-t border-ink/10 pt-8 text-base font-light leading-relaxed text-ink-soft lg:col-span-12">
+          People who provide these services are mandatory reporters of suspected abuse of adults with intellectual or developmental disabilities. Call{' '}
+          <a className="text-ink link-editorial pb-0.5" href={SAFETY.abuse.phoneHref}>
+            {SAFETY.abuse.phone}
+          </a>
+          . If someone is in danger now, call{' '}
+          <a className="text-ink link-editorial pb-0.5" href="tel:911">
+            911
+          </a>
+          .
+        </p>
       </div>
     </section>
   );
@@ -170,7 +181,7 @@ function Application() {
             </RevealText>
           </h2>
           <p className="mt-6 max-w-sm text-base font-light leading-relaxed text-ivory/75">
-            The same questions as the paper application, one part at a time. Your answers are emailed to the office. They are not saved on this website.
+            The same questions as the paper application, one part at a time. Your answers are emailed to the office, and a PDF copy is sent to you. Nothing is saved on this website.
           </p>
         </div>
         <div className="lg:col-span-8">
