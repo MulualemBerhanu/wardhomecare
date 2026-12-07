@@ -8,7 +8,7 @@ import {
 } from './letter';
 
 const OFFICE_EMAIL = 'whcwebsite2027@gmail.com';
-const DEFAULT_FROM = 'Ward Home Care <onboarding@resend.dev>';
+const DEFAULT_FROM = 'Ward Home Care <notes@wardhomecare.org>';
 
 type Note = { subject: string; name: string; email: string; message: string };
 
@@ -148,7 +148,8 @@ export async function deliverOfficeNote(
   const apiKey = env.apiKey?.trim();
   if (!apiKey) return { status: 503, body: { error: 'Mail is not configured.' } };
 
-  const from = env.from?.trim() || DEFAULT_FROM;
+  const configuredFrom = env.from?.trim() || '';
+  const from = !configuredFrom || configuredFrom.includes('onboarding@resend.dev') ? DEFAULT_FROM : configuredFrom;
   const office = env.to?.trim() || OFFICE_EMAIL;
   const kind = body.kind === 'application' ? 'application' : 'note';
 
